@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionário de Avaliação dos Controles Internos (QACI)</title>
+    <style>
+        /* * Estilização baseada na estrutura e cores do documento PDF fornecido.
+         * As cores dos componentes foram extraídas para fácil manutenção.
+         * O design foca em clareza, usabilidade e fidelidade visual ao original.
+         */
+        :root {
+            --color-component-1: #f2f2f2; /* Cinza claro para Ambiente de Controle */
+            --color-component-2: #eaf1f8; /* Azul claro para Avaliação de Riscos */
+            --color-component-3: #eef7ee; /* Verde claro para Atividades de Controle */
+            --color-component-4: #fcf3e8; /* Laranja claro para Informação e Comunicação */
+            --color-component-5: #f8eef4; /* Roxo/Rosa claro para Monitoramento */
+            --color-border: #cccccc;
+            --color-text: #333333;
+            --color-background: #ffffff;
+            --font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+       .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--color-background);
+            border: 1px solid var(--color-border);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px 30px;
+            border-radius: 8px; /* Adicionado borda arredondada */
+        }
+
+        /* Estilo para o cabeçalho do logo */
+        .logo-header {
+            text-align: center;
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo-header img {
+            display: block;
+            margin: 0 auto;
+            max-width: 300px; /* Ajuste o tamanho conforme necessário */
+            height: auto;
+        }
+
+        h1 {
+            font-size: 1.5em;
+            color: #000;
+            text-align: center;
+            /* Removida a borda do H1, pois o logo-header já tem uma */
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+       .header-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid var(--color-border);
+            border-radius: 5px;
+        }
+        
+       .header-form div {
+            display: flex;
+            flex-direction: column;
+        }
+
+       .header-form label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+       .header-form input[type="text"] {
+            padding: 8px;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+       .component-header {
+            padding: 15px;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            border: 1px solid var(--color-border);
+            border-radius: 5px;
+        }
+
+       .component-header h2 {
+            margin: 0 0 5px 0;
+            font-size: 1.2em;
+        }
+
+       .component-header p {
+            margin: 0;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        /* Cores específicas para cada componente, conforme o PDF [1] */
+        #comp1 { background-color: var(--color-component-1); }
+        #comp2 { background-color: var(--color-component-2); }
+        #comp3 { background-color: var(--color-component-3); }
+        #comp4 { background-color: var(--color-component-4); }
+        #comp5 { background-color: var(--color-component-5); }
+
+       .principle-header {
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: #f8f8f8;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+        }
+
+        details {
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            margin-bottom: 8px;
+            overflow: hidden; /* Garante que o conteúdo não vaze das bordas arredondadas */
+        }
+
+        summary {
+            padding: 12px;
+            cursor: pointer;
+            background-color: #fdfdfd;
+            font-weight: normal;
+            list-style: none; /* Remove a seta padrão */
+            position: relative;
+            padding-left: 35px;
+            transition: background-color 0.2s;
+        }
+
+        summary:hover {
+            background-color: #f5f5f5;
+        }
+        
+        summary::-webkit-details-marker {
+            display: none; /* Chrome */
+        }
+
+        summary::before {
+            content: '+';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #888;
+        }
+
+        details[open] > summary::before {
+            content: '−';
+        }
+
+        details[open] > summary {
+            background-color: #f0f0f0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+       .accordion-panel {
+            padding: 20px;
+            background-color: #fafafa;
+            border-top: 1px solid var(--color-border);
+        }
+
+       .accordion-panel label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+       .accordion-panel select,
+       .accordion-panel textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            box-sizing: border-box; /* Garante que o padding não afete a largura total */
+            font-family: var(--font-family);
+            font-size: 1em;
+        }
+
+       .accordion-panel textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Estilos para o botão de download e caixa de mensagem */
+        .download-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #fff;
+            background-color: #0056a0; /* Um azul mais formal */
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s;
+        }
+        .download-btn:hover {
+            background-color: #00417a;
+        }
+
+        .message-box {
+            display: none;
+            padding: 15px;
+            margin-top: 15px;
+            background-color: #f8d7da; /* Cor de erro */
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-border);
+            font-size: 0.8em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="logo-header">
+            <img src="000_logo_MOTA_generated-logo.jpg" 
+                 alt="Logo Mota & Oliveira - Advogados e Constulores Associados">
+        </div>
+        <h1>Quadro 1 - Exemplo Questionário de Avaliação dos Controles Internos (QACI) em Nível de Entidade</h1>
+
+        <form onsubmit="return false;"> <fieldset class="header-form">
+                <legend style="font-weight: bold; padding: 0 5px;">Identificação</legend>
+                <div>
+                    <label for="entidade">Entidade: município/órgão/entidade</label>
+                    <input type="text" id="entidade" name="entidade">
+                </div>
+                <div>
+                    <label for="area">Área organizacional: diretoria/gerência</label>
+                    <input type="text" id="area" name="area">
+                </div>
+                <div>
+                    <label for="gestor">Gestor(a):</label>
+                    <input type="text" id="gestor" name="gestor">
+                </div>
+            </fieldset>
+
+            <section>
+                <div class="component-header" id="comp1">
+                    <h2>Componente: Ambiente de Controle Interno (Governança e Cultura)</h2>
+                    <p>Conceito: Dá o tom (ritmo) da entidade; influencia a consciência de controle das pessoas e fornece a disciplina e a estrutura.</p>
+                </div>
+
+                <div class="principle-header">1. Princípio: A entidade demonstra ter comprometimento com a integridade e os valores éticos.</div>
+                <details>
+                    <summary><strong>1.1</strong> A alta administração instituiu Código de Ética ou Código de Conduta próprio ou complementa com um Código de Ética Profissional do Servidor Público ou outras políticas tratando de referenciais éticos relacionados às suas atividades específicas?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-1-1">Escala do QACI:</label>
+                        <select name="escala-1-1" id="escala-1-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-1-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-1-1" id="analise-1-1" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>1.2</strong> Existem processos e respectivos procedimentos para avaliar o desempenho das pessoas e das equipes em relação às normas de conduta da entidade?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-1-2">Escala do QACI:</label>
+                        <select name="escala-1-2" id="escala-1-2">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-1-2">Evidências e análises (comentários):</label>
+                        <textarea name="analise-1-2" id="analise-1-2" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>1.3</strong> A entidade realiza periodicamente treinamentos focados em temas relacionados à integridade e valores éticos?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-1-3">Escala do QACI:</label>
+                        <select name="escala-1-3" id="escala-1-3">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-1-3">Evidências e análises (comentários):</label>
+                        <textarea name="analise-1-3" id="analise-1-3" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>1.4</strong> Foi criada comissão de ética na entidade para avaliar os desvios em relação às normas de conduta da entidade?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-1-4">Escala do QACI:</label>
+                        <select name="escala-1-4" id="escala-1-4">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-1-4">Evidências e análises (comentários):</label>
+                        <textarea name="analise-1-4" id="analise-1-4" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>1.5</strong> Há canais de ouvidoria formalmente estabelecidos e divulgados para o recebimento de denúncias, com proteção à identidade do denunciante, a ser mantida sob reserva, se este assim o desejar?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-1-5">Escala do QACI:</label>
+                        <select name="escala-1-5" id="escala-1-5">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-1-5">Evidências e análises (comentários):</label>
+                        <textarea name="analise-1-5" id="analise-1-5" rows="4"></textarea>
+                    </div>
+                </details>
+
+                <div class="principle-header">2. Princípio: A estrutura de governança demonstra independência em relação aos seus executivos e supervisiona o desenvolvimento e o desempenho do controle interno.</div>
+                <details>
+                    <summary><strong>2.1</strong> Existe uma instância (comitê) de governança formalmente definida e que atua de forma independente em relação à administração?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-2-1">Escala do QACI:</label>
+                        <select name="escala-2-1" id="escala-2-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-2-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-2-1" id="analise-2-1" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>2.2</strong> A instância (comitê) de governança supervisiona o desenvolvimento e o desempenho do controle interno?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-2-2">Escala do QACI:</label>
+                        <select name="escala-2-2" id="escala-2-2">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-2-2">Evidências e análises (comentários):</label>
+                        <textarea name="analise-2-2" id="analise-2-2" rows="4"></textarea>
+                    </div>
+                </details>
+
+                <div class="principle-header">3. Princípio: A administração estabelece (com a supervisão da instância de governança caso existente) as estruturas, os níveis de subordinação e as autoridades e responsabilidades adequadas na busca dos objetivos.</div>
+                <details>
+                    <summary><strong>3.1</strong> A estrutura organizacional está formalmente estabelecida em organograma, complementado por um manual da entidade ou por outros normativos (decretos, instruções normativas, portarias, etc.) que estabelecem as competências, atribuições e responsabilidades das áreas e dos cargos efetivos e comissionados?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-3-1">Escala do QACI:</label>
+                        <select name="escala-3-1" id="escala-3-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-3-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-3-1" id="analise-3-1" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>3.2</strong> As competências são adequadamente atribuídas e responsabilidades são apropriadamente delegadas e comunicadas em todos os níveis da entidade, juntamente com os procedimentos operacionais para monitorar resultados?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-3-2">Escala do QACI:</label>
+                        <select name="escala-3-2" id="escala-3-2">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-3-2">Evidências e análises (comentários):</label>
+                        <textarea name="analise-3-2" id="analise-3-2" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>3.3</strong> A entidade dispõe da atividade de auditoria interna governamental em sua estrutura organizacional?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-3-3">Escala do QACI:</label>
+                        <select name="escala-3-3" id="escala-3-3">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-3-3">Evidências e análises (comentários):</label>
+                        <textarea name="analise-3-3" id="analise-3-3" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>3.4</strong> Os servidores e os gestores da entidade conhecem as diferenças conceituais entre sistema de controle interno do município, controles internos de gestão, auditoria interna, órgão central de controle interno, de forma a não atribuir atividades de cogestão à auditoria interna/órgão central de controle interno?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-3-4">Escala do QACI:</label>
+                        <select name="escala-3-4" id="escala-3-4">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-3-4">Evidências e análises (comentários):</label>
+                        <textarea name="analise-3-4" id="analise-3-4" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>3.5</strong> É adotado método de seleção amostral (estatístico ou não estatístico) na determinação da amostra a ser verificada pela auditoria interna/órgão central de controle interno?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-3-5">Escala do QACI:</label>
+                        <select name="escala-3-5" id="escala-3-5">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-3-5">Evidências e análises (comentários):</label>
+                        <textarea name="analise-3-5" id="analise-3-5" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>3.6</strong> Existe uma área que monitora, por meio de rotinas automatizadas de cruzamento de dados e trilhas de auditoria, as aquisições por natureza de despesa, por tipo de produto, por modalidade ou por elementos de despesa nos grupos e subgrupos de forma que possam inibir eventuais fracionamentos de licitação?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-3-6">Escala do QACI:</label>
+                        <select name="escala-3-6" id="escala-3-6">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-3-6">Evidências e análises (comentários):</label>
+                        <textarea name="analise-3-6" id="analise-3-6" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>3.7</strong> Existe orientação formal junto aos gestores sobre a correta previsão e realização da despesa (empenho, liquidação e pagamento) nas subfunções e subelementos adequados?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-3-7">Escala do QACI:</label>
+                        <select name="escala-3-7" id="escala-3-7">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-3-7">Evidências e análises (comentários):</label>
+                        <textarea name="analise-3-7" id="analise-3-7" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>3.8</strong> Existe pesquisa de clima organizacional realizada anualmente no âmbito da entidade ou do município?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-3-8">Escala do QACI:</label>
+                        <select name="escala-3-8" id="escala-3-8">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-3-8">Evidências e análises (comentários):</label>
+                        <textarea name="analise-3-8" id="analise-3-8" rows="4"></textarea>
+                    </div>
+                </details>
+
+                <div class="principle-header">4. Princípio: A entidade demonstra comprometimento para atrair, desenvolver e reter talentos competentes, em linha com seus objetivos.</div>
+                <details>
+                    <summary><strong>4.1</strong> A entidade formaliza políticas, processos e respectivos procedimentos, estabelecendo boas práticas para selecionar, desenvolver e reter talentos?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-4-1">Escala do QACI:</label>
+                        <select name="escala-4-1" id="escala-4-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-4-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-4-1" id="analise-4-1" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>4.2</strong> A entidade adota processo sistemático de gestão e desenvolvimento de competências?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-4-2">Escala do QACI:</label>
+                        <select name="escala-4-2" id="escala-4-2">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-4-2">Evidências e análises (comentários):</label>
+                        <textarea name="analise-4-2" id="analise-4-2" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>4.3</strong> Um programa de capacitação e treinamento regular e sistemático é adotado pela entidade?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-4-3">Escala do QACI:</label>
+                        <select name="escala-4-3" id="escala-4-3">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-4-3">Evidências e análises (comentários):</label>
+                        <textarea name="analise-4-3" id="analise-4-3" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>4.4</strong> A entidade realiza Avaliação Periódica de Desempenho com todos os servidores? (art. 41, inciso III, CF/1988)</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-4-4">Escala do QACI:</label>
+                        <select name="escala-4-4" id="escala-4-4">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-4-4">Evidências e análises (comentários):</label>
+                        <textarea name="analise-4-4" id="analise-4-4" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>4.5</strong> A entidade realiza Avaliação Especial de Desempenho com todos os servidores que estão no estágio probatório (Previsto pela art. 41, inciso III, § 4º da CF/1988)?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-4-5">Escala do QACI:</label>
+                        <select name="escala-4-5" id="escala-4-5">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-4-5">Evidências e análises (comentários):</label>
+                        <textarea name="analise-4-5" id="analise-4-5" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>4.6</strong> A baixa produtividade, baixo desempenho ou baixo comprometimento de servidores é alvo de ações corretivas por parte das chefias e estão previstas nas políticas, processos e respectivos procedimentos de avaliação de desempenho?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-4-6">Escala do QACI:</label>
+                        <select name="escala-4-6" id="escala-4-6">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-4-6">Evidências e análises (comentários):</label>
+                        <textarea name="analise-4-6" id="analise-4-6" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>4.7</strong> Há regulamentação de Plano de Cargos, Carreira e Remuneração para o controle interno? (CF/88, art. 39, caput)</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-4-7">Escala do QACI:</label>
+                        <select name="escala-4-7" id="escala-4-7">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-4-7">Evidências e análises (comentários):</label>
+                        <textarea name="analise-4-7" id="analise-4-7" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>4.8</strong> Há regulamentação, por meio da Lei do Plano de Cargos, Carreira e Remuneração, de adicional de qualificação, para a carreira de controle interno?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-4-8">Escala do QACI:</label>
+                        <select name="escala-4-8" id="escala-4-8">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-4-8">Evidências e análises (comentários):</label>
+                        <textarea name="analise-4-8" id="analise-4-8" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>4.9</strong> Existe uma política de reposição de servidores que se aposentam e/ou política de retenção de servidores que passam em outro concurso?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-4-9">Escala do QACI:</label>
+                        <select name="escala-4-9" id="escala-4-9">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-4-9">Evidências e análises (comentários):</label>
+                        <textarea name="analise-4-9" id="analise-4-9" rows="4"></textarea>
+                    </div>
+                </details>
+
+                <div class="principle-header">5. Princípio: A entidade faz com que as pessoas assumam responsabilidade por suas funções de controle interno na busca pelos objetivos.</div>
+                <details>
+                    <summary><strong>5.1</strong> Há mecanismos para comunicar as responsabilidades pelo controle interno a ser adotado pelos gestores e pela obrigatoriedade de prestar contas?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-5-1">Escala do QACI:</label>
+                        <select name="escala-5-1" id="escala-5-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-5-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-5-1" id="analise-5-1" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>5.2</strong> A administração estabelece métricas, incentivos e outras recompensas aos colaboradores em razão do desempenho da entidade aplicáveis às responsabilidades em todos os níveis da entidade?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-5-2">Escala do QACI:</label>
+                        <select name="escala-5-2" id="escala-5-2">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-5-2">Evidências e análises (comentários):</label>
+                        <textarea name="analise-5-2" id="analise-5-2" rows="4"></textarea>
+                    </div>
+                </details>
+            </section>
+
+            <section>
+                <div class="component-header" id="comp2">
+                    <h2>Componente: Avaliação de Riscos</h2>
+                    <p>Conceito: Envolve um processo dinâmico e iterativo para identificar e avaliar os riscos à realização dos objetivos; estabelece a base para determinar a maneira como os riscos serão gerenciados.</p>
+                </div>
+
+                <div class="principle-header">6. Princípio: A entidade especifica os objetivos com clareza suficiente, a fim de permitir a identificação e a avaliação dos riscos associados aos objetivos.</div>
+                <details>
+                    <summary><strong>6.1</strong> A entidade adota um processo formal e sistemático de planejamento e gestão estratégica para estabelecer e gerenciar os objetivos estratégicos, incluindo a missão, a visão, os valores e compromissos da entidade?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-6-1">Escala do QACI:</label>
+                        <select name="escala-6-1" id="escala-6-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-6-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-6-1" id="analise-6-1" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>6.2</strong> A entidade desdobra os objetivos estratégicos em planos tático e operacional até se chegar aos objetivos no nível de atividades (divisões, processos e operações)?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-6-2">Escala do QACI:</label>
+                        <select name="escala-6-2" id="escala-6-2">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-6-2">Evidências e análises (comentários):</label>
+                        <textarea name="analise-6-2" id="analise-6-2" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>6.3</strong> Juntamente com a definição de objetivos, são estabelecidos padrões (indicadores, metas, resultados esperados e afins) para medir o progresso, a qualidade e o desempenho desejado das ações da entidade?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-6-3">Escala do QACI:</label>
+                        <select name="escala-6-3" id="escala-6-3">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-6-3">Evidências e análises (comentários):</label>
+                        <textarea name="analise-6-3" id="analise-6-3" rows="4"></textarea>
+                    </div>
+                </details>
+
+                <div class="principle-header">7. Princípio: A entidade identifica os riscos à realização de seus objetivos por toda a entidade e analisa os riscos como uma base para determinar a forma como devem ser gerenciados.</div>
+                <details>
+                    <summary><strong>7.1</strong> A entidade dispõe de uma Política de Gestão de Riscos?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-7-1">Escala do QACI:</label>
+                        <select name="escala-7-1" id="escala-7-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-7-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-7-1" id="analise-7-1" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>7.2</strong> A Política de Gestão de Riscos é avaliada periodicamente pelo OCCI?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-7-2">Escala do QACI:</label>
+                        <select name="escala-7-2" id="escala-7-2">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-7-2">Evidências e análises (comentários):</label>
+                        <textarea name="analise-7-2" id="analise-7-2" rows="4"></textarea>
+                    </div>
+                </details>
+
+                <div class="principle-header">8. Princípio: A entidade considera o potencial para fraude na avaliação dos riscos à realização dos objetivos.</div>
+                <details>
+                    <summary><strong>8.1</strong> Os riscos de fraudes e corrupção que afetam diretamente a capacidade da entidade de realizar seus objetivos são formalmente identificados, analisados, avaliados e tratados pela entidade por meio de matriz de riscos, por exemplo?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-8-1">Escala do QACI:</label>
+                        <select name="escala-8-1" id="escala-8-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-8-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-8-1" id="analise-8-1" rows="4"></textarea>
+                    </div>
+                </details>
+
+                <div class="principle-header">9. Princípio: A entidade identifica e avalia mudanças que poderiam afetar, de forma significativa, o sistema de controle interno.</div>
+                <details>
+                    <summary><strong>9.1</strong> A entidade avalia formalmente a gestão de riscos estabelecida de modo a mantê-la atualizada em razão de mudanças significativas?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-9-1">Escala do QACI:</label>
+                        <select name="escala-9-1" id="escala-9-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-9-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-9-1" id="analise-9-1" rows="4"></textarea>
+                    </div>
+                </details>
+            </section>
+            
+            <section>
+                <div class="component-header" id="comp3">
+                    <h2>Componente: Atividades de Controle ou Procedimentos de Controle</h2>
+                    <p>Conceito: Políticas e procedimentos que contribuem para assegurar que os objetivos estão sendo alcançados; as diretrizes administrativas estão sendo cumpridas e que estão sendo realizadas as ações necessárias para gerenciar os riscos.</p>
+                </div>
+
+                <div class="principle-header">10. Princípio: A entidade seleciona e desenvolve atividades de controle que contribuem para a redução, a níveis aceitáveis, dos riscos à realização dos objetivos.</div>
+                <details>
+                    <summary><strong>10.1</strong> As atividades de controle adotadas pela entidade são abrangentes (em todos os níveis da entidade) e razoáveis, relacionando-se diretamente com seus objetivos e riscos?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-10-1">Escala do QACI:</label>
+                        <select name="escala-10-1" id="escala-10-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-10-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-10-1" id="analise-10-1" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>10.2</strong> Atribuições ou responsabilidades por atividades-chave da entidade (autorização, execução, ateste/aprovação, alçadas, registro e revisão) são devidamente segregadas entre diferentes pessoas (colaboradores)?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-10-2">Escala do QACI:</label>
+                        <select name="escala-10-2" id="escala-10-2">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-10-2">Evidências e análises (comentários):</label>
+                        <textarea name="analise-10-2" id="analise-10-2" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>10.3</strong> Existem relatórios gerenciais sobre o acompanhamento e a consecução de objetivos e metas (quantitativo previsto e realizado) elaborados para a alta direção e encaminhados, no que lhes diz respeito, para os demais gestores?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-10-3">Escala do QACI:</label>
+                        <select name="escala-10-3" id="escala-10-3">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-10-3">Evidências e análises (comentários):</label>
+                        <textarea name="analise-10-3" id="analise-10-3" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>10.4</strong> Quando necessário, os gestores determinam ações corretivas com vistas ao alcance de metas e objetivos?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-10-4">Escala do QACI:</label>
+                        <select name="escala-10-4" id="escala-10-4">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-10-4">Evidências e análises (comentários):</label>
+                        <textarea name="analise-10-4" id="analise-10-4" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>10.5</strong> Há um Plano Anual de Trabalho (Plano Anual de Auditoria Interna - PAAI, por exemplo) e o referido plano é efetivamente executado pelo Órgão Central de Controle Interno (OCCI)?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-10-5">Escala do QACI:</label>
+                        <select name="escala-10-5" id="escala-10-5">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-10-5">Evidências e análises (comentários):</label>
+                        <textarea name="analise-10-5" id="analise-10-5" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>10.6</strong> Há um relatório anual de atividades realizadas junto aos órgãos/entidades e referido relatório é publicado em meios de acesso ao público em geral (internet por exemplo)?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-10-6">Escala do QACI:</label>
+                        <select name="escala-10-6" id="escala-10-6">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-10-6">Evidências e análises (comentários):</label>
+                        <textarea name="analise-10-6" id="analise-10-6" rows="4"></textarea>
+                    </div>
+                </details>
+
+                <div class="principle-header">11. Princípio: A entidade seleciona e desenvolve atividades gerais de controle sobre a tecnologia para apoiar a realização dos objetivos.</div>
+                <details>
+                    <summary><strong>11.1</strong> Existem aplicativos disponibilizados ao público em geral e de fácil acesso para que a população possa fazer denúncias, por exemplo?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-11-1">Escala do QACI:</label>
+                        <select name="escala-11-1" id="escala-11-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-11-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-11-1" id="analise-11-1" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>11.2</strong> Existem ferramentas e soluções de Tecnologia da Informação (TI) efetivamente utilizadas pelo OCCI para realizar acompanhamentos, análises e avaliações, principalmente as previstas no art. 10 da Instrução Normativa (IN) n° 8/2021 do Tribunal de Contas dos Municípios do Estado de Goiás (TCMGO)?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-11-2">Escala do QACI:</label>
+                        <select name="escala-11-2" id="escala-11-2">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-11-2">Evidências e análises (comentários):</label>
+                        <textarea name="analise-11-2" id="analise-11-2" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>11.3</strong> Existem ferramentas e soluções de TI efetivamente utilizadas pelas unidades administrativas para a execução dos controles específicos, especialmente aqueles definidos no art. 11 da IN nº 8/2021-TCMGO?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-11-3">Escala do QACI:</label>
+                        <select name="escala-11-3" id="escala-11-3">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-11-3">Evidências e análises (comentários):</label>
+                        <textarea name="analise-11-3" id="analise-11-3" rows="4"></textarea>
+                    </div>
+                </details>
+
+                <div class="principle-header">12. Princípio: A entidade estabelece atividades de controle por meio de políticas que estabelecem o que é esperado e os procedimentos que colocam em prática essas políticas.</div>
+                <details>
+                    <summary><strong>12.1</strong> Há políticas, processos e respectivos procedimentos estabelecidos e aplicados para atuar sobre os riscos em atividades relevantes para o alcance de objetivos-chave, relacionados ao cumprimento da missão e da visão da entidade?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-12-1">Escala do QACI:</label>
+                        <select name="escala-12-1" id="escala-12-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-12-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-12-1" id="analise-12-1" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>12.2</strong> A alta administração revisa periodicamente as atividades de controle (procedimentos de alçadas, segregação e funções, conferência, autorizações, por exemplo) para determinar sua contínua relevância e as atualiza quando necessário?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-12-2">Escala do QACI:</label>
+                        <select name="escala-12-2" id="escala-12-2">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-12-2">Evidências e análises (comentários):</label>
+                        <textarea name="analise-12-2" id="analise-12-2" rows="4"></textarea>
+                    </div>
+                </details>
+            </section>
+            
+            <section>
+                <div class="component-header" id="comp4">
+                    <h2>Componente: Informação e Comunicação</h2>
+                    <p>Conceito: A administração obtém ou gera e utiliza informações importantes e de qualidade, originadas tanto de fontes internas quanto externas, a fim de apoiar o funcionamento de outros componentes do controle interno.</p>
+                </div>
+
+                <div class="principle-header">13. Princípio: A entidade obtém ou gera e utiliza informações significativas e de qualidade para apoiar o funcionamento do controle interno.</div>
+                <details>
+                    <summary><strong>13.1</strong> Informações relevantes para que as pessoas cumpram suas responsabilidades são identificadas e coletadas, no formato e com o detalhamento suficiente, tornando possível a condução e o controle dos planos/programas/processos/ações de forma eficiente e eficaz?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-13-1">Escala do QACI:</label>
+                        <select name="escala-13-1" id="escala-13-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-13-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-13-1" id="analise-13-1" rows="4"></textarea>
+                    </div>
+                </details>
+
+                <div class="principle-header">14. Princípio: A entidade transmite internamente as informações necessárias para apoiar o funcionamento do controle interno, inclusive os objetivos e responsabilidades pelo controle.</div>
+                <details>
+                    <summary><strong>14.1</strong> Existe um processo e respectivos procedimentos definidos para comunicar e disponibilizar tempestivamente as informações necessárias para que toda a equipe entenda e conduza suas responsabilidades quanto ao bom funcionamento do sistema de controle interno?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-14-1">Escala do QACI:</label>
+                        <select name="escala-14-1" id="escala-14-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-14-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-14-1" id="analise-14-1" rows="4"></textarea>
+                    </div>
+                </details>
+
+                <div class="principle-header">15. Princípio: A entidade comunica-se com os públicos externos sobre assuntos que afetam o funcionamento do controle interno.</div>
+                <details>
+                    <summary><strong>15.1</strong> A entidade divulga em seu sítio da internet informações de interesse geral ou coletivo, em atendimento à Lei de Acesso à Informação?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-15-1">Escala do QACI:</label>
+                        <select name="escala-15-1" id="escala-15-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-15-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-15-1" id="analise-15-1" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>15.2</strong> A entidade compartilha abertamente o seu desempenho por meio de canais de comunicação adequados?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-15-2">Escala do QACI:</label>
+                        <select name="escala-15-2" id="escala-15-2">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-15-2">Evidências e análises (comentários):</label>
+                        <textarea name="analise-15-2" id="analise-15-2" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>15.3</strong> A comunicação das informações perpassa todos os níveis hierárquicos da entidade, em todas as direções, por todos os componentes do controle interno e por toda a sua estrutura?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-15-3">Escala do QACI:</label>
+                        <select name="escala-15-3" id="escala-15-3">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-15-3">Evidências e análises (comentários):</label>
+                        <textarea name="analise-15-3" id="analise-15-3" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>15.4</strong> A entidade disponibiliza canal de denúncias e de esclarecimento de dúvidas aos colaboradores, terceiros e público externo?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-15-4">Escala do QACI:</label>
+                        <select name="escala-15-4" id="escala-15-4">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-15-4">Evidências e análises (comentários):</label>
+                        <textarea name="analise-15-4" id="analise-15-4" rows="4"></textarea>
+                    </div>
+                </details>
+            </section>
+            
+            <section>
+                <div class="component-header" id="comp5">
+                    <h2>Componente: Monitoramento</h2>
+                    <p>Conceito: Avaliações contínuas, independentes, ou uma combinação das duas, para se certificar da presença e do funcionamento de cada um dos cinco componentes de controle interno, inclusive a eficácia dos controles nos princípios relativos a cada componente.</p>
+                </div>
+
+                <div class="principle-header">16. Princípio: A entidade seleciona, desenvolve e realiza avaliações contínuas e/ou independentes para se certificar da presença e do funcionamento dos componentes do controle interno.</div>
+                <details>
+                    <summary><strong>16.1</strong> O sistema de controle interno da entidade é constantemente monitorado pelos gestores para avaliar sua validade e qualidade ao longo do tempo?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-16-1">Escala do QACI:</label>
+                        <select name="escala-16-1" id="escala-16-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-16-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-16-1" id="analise-16-1" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>16.2</strong> O sistema de controle interno da entidade tem sido avaliado pela auditoria interna (OCCI) e/ou TCMGO, entre outros, para assegurar que as atividades (procedimentos) de controle são apropriadas ao risco e funcionam conforme planejado, bem como determinar se estão presentes e em funcionamento todos os seus 5 (cinco) componentes e 17 (dezessete) princípios?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-16-2">Escala do QACI:</label>
+                        <select name="escala-16-2" id="escala-16-2">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-16-2">Evidências e análises (comentários):</label>
+                        <textarea name="analise-16-2" id="analise-16-2" rows="4"></textarea>
+                    </div>
+                </details>
+
+                <div class="principle-header">17. Princípio: A entidade avalia e comunica deficiências no controle interno em tempo hábil aos responsáveis por tomar ações corretivas, inclusive a alta administração.</div>
+                <details>
+                    <summary><strong>17.1</strong> As avaliações dos controles internos são adequadamente reportadas às pessoas que tem o poder e/ou autonomia para determinar as ações corretivas e aos órgãos de controle, supervisão e regulamentação cabíveis?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-17-1">Escala do QACI:</label>
+                        <select name="escala-17-1" id="escala-17-1">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-17-1">Evidências e análises (comentários):</label>
+                        <textarea name="analise-17-1" id="analise-17-1" rows="4"></textarea>
+                    </div>
+                </details>
+                <details>
+                    <summary><strong>17.2</strong> Existe previsão de monitoramento, bem como controle sistemático das recomendações e/ou determinações expedidas pelo Órgão Central de Controle Interno aos órgãos e entidades do município, inclusive aquelas emanadas dos órgãos de controle (TCMGO, CGEGO, TCU, CGU e Ministério Público do Estado de Goiás), sendo efetivamente implementadas?</summary>
+                    <div class="accordion-panel">
+                        <label for="escala-17-2">Escala do QACI:</label>
+                        <select name="escala-17-2" id="escala-17-2">
+                            <option value="">Selecione...</option>
+                            <option value="1">1 - Inadequado</option>
+                            <option value="2">2 - Deficiente</option>
+                            <option value="3">3 - Insatisfatório</option>
+                            <option value="4">4 - Satisfatório</option>
+                            <option value="5">5 - Adequado</option>
+                        </select>
+                        <label for="analise-17-2">Evidências e análises (comentários):</label>
+                        <textarea name="analise-17-2" id="analise-17-2" rows="4"></textarea>
+                    </div>
+                </details>
+            </section>
+
+            <div id="message-box" class="message-box"></div>
+            <button type="button" id="downloadBtn" class="download-btn">Gerar e Baixar Relatório QACI</button>
+
+        </form>
+
+        <footer>
+            <p>Fonte: Brasil (2012; 2016; 2017a; 2017b); COSO (2013).</p>
+            <p>Elaboração: TCMGO (2024).</p>
+        </footer>
+    </div>
+
+    <script>
+        /*
+         * JavaScript para aprimorar a funcionalidade do acordeão.
+         * Este script garante que apenas um item do acordeão possa ser aberto por vez,
+         * fechando automaticamente os outros. Isso melhora a usabilidade,
+         * especialmente em um formulário longo como este, evitando a poluição visual.
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const allDetails = document.querySelectorAll('details');
+
+            allDetails.forEach(details => {
+                details.addEventListener('toggle', event => {
+                    if (details.open) {
+                        allDetails.forEach(otherDetails => {
+                            if (otherDetails !== details) {
+                                otherDetails.removeAttribute('open');
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script>
+        /*
+         * JavaScript para a funcionalidade de Download do Relatório QACI.
+         * Este script coleta os dados do formulário, formata-os em uma
+         * tabela HTML e inicia o download de um arquivo .html.
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const downloadBtn = document.getElementById('downloadBtn');
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', generateAndDownloadReport);
+            }
+        });
+
+        // Função para exibir mensagens temporárias (substitui o alert)
+        function showTemporaryMessage(message) {
+            const msgBox = document.getElementById('message-box');
+            if (!msgBox) return;
+            msgBox.innerText = message;
+            msgBox.style.display = 'block';
+            setTimeout(() => {
+                msgBox.style.display = 'none';
+            }, 4000); // A mensagem desaparece após 4 segundos
+        }
+
+        // Função principal para gerar e baixar o relatório
+        function generateAndDownloadReport() {
+            // 1. Coletar dados de identificação
+            const entidade = document.getElementById('entidade').value || 'Não informado';
+            const area = document.getElementById('area').value || 'Não informado';
+            const gestor = document.getElementById('gestor').value || 'Não informado';
+
+            let tableBodyHtml = '';
+            const allSections = document.querySelectorAll('form > section');
+            let reportHasContent = false;
+
+            // 2. Iterar sobre cada COMPONENTE (seção)
+            allSections.forEach(section => {
+                const compHeader = section.querySelector('.component-header');
+                const compName = compHeader.querySelector('h2').innerText;
+                // Pega a cor de fundo computada do cabeçalho do componente
+                const compColor = getComputedStyle(compHeader).backgroundColor; 
+
+                let componentRows = '';
+                let componentHasAnswers = false;
+
+                // 3. Iterar sobre cada PRINCÍPIO
+                const principles = section.querySelectorAll('.principle-header');
+                principles.forEach(princ => {
+                    let principleRows = '';
+                    let principleHasAnswers = false;
+                    let currentElement = princ.nextElementSibling; // O <details> após o cabeçalho do princípio
+
+                    // 4. Iterar sobre cada QUESTÃO (details) dentro do princípio
+                    while (currentElement && currentElement.tagName === 'DETAILS') {
+                        const select = currentElement.querySelector('select');
+                        
+                        // 5. VERIFICAR SE A QUESTÃO FOI RESPONDIDA
+                        if (select.value && select.value !== "") {
+                            reportHasContent = true;
+                            componentHasAnswers = true;
+                            principleHasAnswers = true;
+
+                            const question = currentElement.querySelector('summary').innerText;
+                            const score = select.options[select.selectedIndex].text; // Pega o texto (ex: "5 - Adequado")
+                            let analysis = currentElement.querySelector('textarea').value;
+                            
+                            // Sanitiza a análise para evitar quebra de HTML no relatório
+                            analysis = analysis.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+                            // Preserva quebras de linha
+                            analysis = analysis.replace(/\n/g, '<br>');
+
+                            // Adiciona a linha da questão
+                            principleRows += `<tr class="question-row">
+                                <td style="padding-left: 30px;">${question}</td>
+                                <td>${score}</td>
+                                <td><div class="analysis-text">${analysis || 'N/A'}</div></td>
+                            </tr>`;
+                        }
+                        currentElement = currentElement.nextElementSibling;
+                    }
+
+                    // Se houver respostas no princípio, adiciona o cabeçalho do princípio
+                    if (principleHasAnswers) {
+                        componentRows += `<tr class="principle-row"><td colspan="3">${princ.innerText}</td></tr>` + principleRows;
+                    }
+                });
+
+                // Se houver respostas no componente, adiciona o cabeçalho do componente
+                if (componentHasAnswers) {
+                    tableBodyHtml += `<tr class="component-row" style="background-color: ${compColor};">
+                        <td colspan="3">${compName}</td>
+                    </tr>` + componentRows;
+                }
+            });
+
+            // 6. Verificar se há conteúdo
+            if (!reportHasContent) {
+                showTemporaryMessage('Nenhuma questão foi respondida. Preencha o formulário antes de gerar o relatório.');
+                return; 
+            }
+
+            // 7. Montar o HTML final do arquivo de download
+            const reportHtml = `
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Relatório QACI - ${entidade}</title>
+    <style>
+        body { 
+            font-family: Arial, Helvetica, sans-serif; 
+            margin: 20px; 
+            line-height: 1.5;
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+        }
+        h1 { 
+            text-align: center; 
+            color: #333; 
+            border-bottom: 2px solid #ccc; 
+            padding-bottom: 10px;
+        }
+        h2 { 
+            background-color: #f0f0f0; 
+            padding: 10px; 
+            border-radius: 5px; 
+            margin-top: 30px;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th, td { 
+            border: 1px solid #ccc; 
+            padding: 12px; 
+            text-align: left; 
+            vertical-align: top; 
+        }
+        th { 
+            background-color: #e9e9e9; 
+            font-weight: bold;
+        }
+        /* Linha do Componente (com cor) */
+        .component-row td { 
+            font-size: 1.2em; 
+            font-weight: bold; 
+            color: #333; /* Cor do texto legível */
+        }
+        /* Linha do Princípio */
+        .principle-row td { 
+            background-color: #f8f8f8; 
+            font-style: italic; 
+            font-weight: bold; 
+            color: #555;
+        }
+        /* Div para análise, preservando quebras de linha */
+        .analysis-text { 
+            white-space: pre-wrap; 
+            word-wrap: break-word;
+            max-width: 500px; /* Evita que tabelas fiquem muito largas */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relatório - Questionário de Avaliação dos Controles Internos (QACI)</h1>
+        
+        <h2>Identificação</h2>
+        <p><strong>Entidade:</strong> ${entidade}</p>
+        <p><strong>Área Organizacional:</strong> ${area}</p>
+        <p><strong>Gestor(a):</strong> ${gestor}</p>
+
+        <h2>Respostas do Questionário</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Questão</th>
+                    <th>Escala (Pontuação)</th>
+                    <th>Evidências e Análises</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${tableBodyHtml}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+            `;
+
+            // 8. Criar o Blob e o Link de Download
+            const blob = new Blob([reportHtml], { type: 'text/html;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `relatorio_qaci_${entidade.replace(/ /g, '_')}.html`;
+            
+            // Simula o clique para iniciar o download
+            document.body.appendChild(a);
+            a.click();
+            
+            // Limpa o link
+            document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
+        }
+    </script>
+
+</body>
+</html>
